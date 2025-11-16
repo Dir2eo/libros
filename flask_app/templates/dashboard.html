@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <title>Lista de Libros</title>
+        <style>
+            /* pequeño ajuste inline para que el título y botones estén juntos */
+            .dashboard-header { display:flex; justify-content:space-between; align-items:center; gap:12px }
+        </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-header">
+            <h2>Bienvenido {{ usuario.nombre }}</h2>
+            <div class="header-actions">
+                <a class="btn btn-primary" href="/nueva">Nuevo Libro</a>
+                <a class="btn btn-secondary" href="/logout">Cerrar Sesión</a>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Autor</th>
+                        <th>Dueño</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in libros %}
+                    <tr>
+                        <td>{{ libro.nombre }}</td>
+                        <td>{{ libro.autor }}</td>
+                        <td>{{ libro.usuario_nombre }}</td>
+                        <td>{{ libro.sinopsis }}</td>
+                        <td class="actions">
+                            <a class="btn-view" href="/ver/{{ libro.id }}">Ver</a>
+                            {% if usuario and libro.usuario_id == usuario.id %}
+                                <a class="btn-edit" href="/editar/{{ libro.id }}">Editar</a>
+                                <a class="btn-delete" href="/eliminar/{{ libro.id }}">Eliminar</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

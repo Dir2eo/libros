@@ -1,0 +1,208 @@
+/* Copiado desde templates/static/style.css */
+.body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+}
+
+/* Contenedor que centra los formularios en pantalla */
+.forms-wrapper {
+    display: flex;
+    justify-content: center; /* centra horizontalmente */
+    align-items: flex-start; /* alinea al inicio verticalmente */
+    gap: 40px; /* separación entre los dos formularios */
+    padding: 30px;
+}
+
+/* Caja individual para cada formulario */
+.form-box {
+    width: 360px;
+    padding: 18px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background-color: #fafafa;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+/* Cada fila del formulario: etiqueta + control alineados */
+.form-group {
+    display: flex;
+    align-items: center; /* alinea inputs a la misma altura */
+    gap: 5px; /* gap horizontal entre label y input */
+    margin-bottom: 10px; /* espacio vertical entre filas */
+}
+
+.form-group label {
+    width: 120px; /* ancho fijo para que los inputs queden alineados */
+    margin: 0;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    flex: 1; /* ocupan el resto del espacio y quedan alineados */
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-actions {
+    display:flex;
+    justify-content: flex-end; /* mover botones a la derecha */
+    gap: 8px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+/* Refuerzo específico dentro de la tarjeta de misión para asegurar alineación a la derecha */
+.mision-card .form-actions {
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Botones */
+.btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.btn-primary { background:#0d6efd; color:#fff }
+.btn-secondary { background:#6c757d; color:#fff }
+
+/* Mensajes flash simple */
+.flashes { list-style:none; padding:0; margin:0 0 12px 0 }
+.flashes li { background:#fff3cd; border:1px solid #ffeeba; padding:8px; border-radius:4px; margin-bottom:6px }
+
+/* Mejora visualización de tablas en dashboard */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+.table thead th {
+    background: #f7f7f9;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 2px solid #e9ecef;
+    font-weight: 600;
+}
+.table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: middle;
+}
+.table-striped tbody tr:nth-child(odd) { background: #fbfbfb; }
+.table-hover tbody tr:hover { background: #f5f8fb; }
+
+.actions a, .actions button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-size: 13px;
+}
+.btn-view { background:#0d6efd; color:#fff; border: none }
+.btn-edit { background:#ffc107; color:#000; border: none }
+.btn-delete { background:#dc3545; color:#fff; border: none }
+
+/* Mejor separación y legibilidad */
+.table-caption { font-size: 14px; color:#555; margin-bottom: 8px }
+
+/* Encabezado: agrupa acciones al final (derecha) */
+.header-actions {
+    margin-left: auto; /* empuja el bloque al extremo derecho */
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Acciones fijas en la esquina superior derecha del monitor (Inicio, Cerrar Sesión) */
+.top-right-actions {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    z-index: 1100;
+}
+
+@media (max-width: 600px) {
+    .top-right-actions { top: 8px; right: 8px; gap: 6px; }
+}
+
+/* Misión card centrada y responsiva */
+.mision-card {
+    height: auto;
+    width: 50%;
+    max-width: 900px;
+    min-width: 280px;
+    margin: 18px auto; /* centra horizontalmente */
+    padding: 18px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    overflow-y: auto;
+}
+
+@media (max-width: 800px) {
+    .mision-card { width: 90%; }
+}
+
+/* Asegurar que bloques con margen top dentro de la tarjeta hereden ancho y estén centrados */
+.mision-card .mt-3 {
+    display: block;
+    width: 100%;              /* hereda el ancho de la tarjeta */
+    margin: 12px auto 0;      /* centrado horizontalmente, pequeño separador superior */
+    box-sizing: border-box;
+    padding: 10px 16px;       /* padding interior por defecto */
+    background: #f6f7f8;      /* fondo uniforme para todo lo que esté dentro de mt-3 */
+    border-radius: 6px;       /* ligeramente redondeado para distinguirse */
+    font-size: 0.92rem;       /* letra más pequeña que la del card principal */
+    color: #333;              /* color de texto ligeramente atenuado */
+    height: auto;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.mision-card .mt-3 h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1rem;          /* encabezado un poco más grande que el contenido */
+    color: #222;
+}
+
+.mision-card .mt-3 .table-responsive {
+    width: 100%;
+}
+.mision-card .mt-3 .table {
+    width: 100%;
+    background: transparent;  /* la tabla toma el fondo del contenedor */
+}
+.mision-card .mt-3 .table td,
+.mision-card .mt-3 .table th {
+    font-size: 0.92rem;       /* mantener tamaño reducido en celdas */
+    color: inherit;
+    padding: 8px 10px;
+}
+
+
+.mision-card .mt-3 .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+
+.mision-card .mt-3 .form, .mision-card .mt-3 form { padding: 6px 0; }
+

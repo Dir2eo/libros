@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <title>Detalle de Libro</title>
+        <style>
+            .detalle-header { display:flex; justify-content:space-between; align-items:center }
+        </style>
+</head>
+<body>
+    <div class="container">
+        <div class="detalle-header">
+            <div class="header-actions">
+                <!-- acciones locales (si hacen falta) -->
+            </div>
+        </div>
+
+        <!-- Botones fijos en la esquina superior derecha del monitor (solo Inicio y Cerrar Sesión) -->
+        <div class="top-right-actions">
+            <a class="btn btn-secondary" href="/dashboard">Inicio</a>
+            <a class="btn btn-secondary" href="/logout">Cerrar Sesión</a>
+        </div>
+        <div class="mision-card">
+            <h2 style="margin-top:0">{{ libro.nombre }}</h2>
+            <p><strong>Líder:</strong> {{ libro.usuario_nombre }}</p>
+            <p><strong>Autor:</strong> {{ libro.autor }}</p>
+            <p><strong>Descripción:</strong> {{ libro.sinopsis }}</p>
+            <div class="mt-3">
+                <h4>Prestado a: </h4>
+                        <ul>
+                            {% if libro.prestamos %}
+                                {% for prestamo in libro.prestamos %}
+                                    <li>{{ prestamo.nombre }}</li>
+                                {% endfor %}
+                            {% endif %}
+                        </ul>
+                </div>
+            </div>
+        </div>
+</body>
+</html>
